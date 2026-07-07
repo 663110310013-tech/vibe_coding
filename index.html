@@ -3,71 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ===== แก้ชื่อแท็บเบราว์เซอร์ตรงนี้ ===== -->
-  <title>เว็บแรกของฉัน</title>
+  <title>โปรไฟล์น่ารัก · ณัฐธิดา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: "Segoe UI", "Tahoma", sans-serif;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #6e5cff, #00c2ff);
-      color: #fff;
-      padding: 24px;
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      background: linear-gradient(145deg, #f9e3ff, #e8c1f0, #d7a0e0);
+      font-family: 'Sarabun', Arial, sans-serif; padding: 1.5rem;
+      overflow-x: hidden;
     }
+    
+    /* ===== KEYFRAMES ANIMATIONS ===== */
+    @keyframes floatCute {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-1deg); }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 8px #fffb91); }
+    }
+    @keyframes twist {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(-1deg) scale(1.05); }
+    }
+
     .card {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 20px;
-      padding: 40px 36px;
-      max-width: 460px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      max-width: 480px; width: 100%; background: rgba(255, 248, 252, 0.85); backdrop-filter: blur(6px);
+      border-radius: 48px; padding: 2rem 2rem 2.5rem; border: 2px solid #ffffff; text-align: center; transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.4s;
+      box-shadow: 0 20px 40px rgba(120, 50, 130, 0.25), 0 0 0 2px #f5d4fa, 0 0 0 6px #fcedff;
     }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
-      margin: 0 auto 18px;
-      background: rgba(255, 255, 255, 0.9);
-      display: grid; place-items: center;
-      font-size: 40px; font-weight: 700; color: #6e5cff;
+    
+    /* โปรไฟล์ขยับได้ */
+    .profile-avatar { 
+      position: relative; 
+      display: inline-block; 
+      margin-bottom: 1rem;
+      animation: floatCute 4s ease-in-out infinite;
     }
-    h1 { font-size: 26px; margin-bottom: 8px; }
-    .role { opacity: 0.9; margin-bottom: 18px; }
-    p { line-height: 1.7; opacity: 0.95; }
-    .links { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .links a {
-      color: #fff; text-decoration: none; font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 9px 18px; border-radius: 999px;
-      transition: background 0.15s;
+    .avatar-frame {
+      width: 130px; height: 130px; border-radius: 60% 40% 50% 50% / 45% 50% 50% 55%;
+      background: #ffb07c radial-gradient(circle at 30% 30%, #ffc8a2, #f58b4b);
+      box-shadow: 0 12px 24px rgba(200, 100, 40, 0.3), inset 0 -4px 8px rgba(0,0,0,0.05);
+      display: flex; align-items: center; justify-content: center; border: 6px solid #fff6e5; margin: 0 auto;
+      background-image: radial-gradient(circle at 20% 25%, #ffb07c 12px, transparent 12px), radial-gradient(circle at 75% 20%, #ffb07c 8px, transparent 8px), radial-gradient(circle at 85% 70%, #ffb07c 10px, transparent 10px), radial-gradient(circle at 10% 70%, #ffb07c 6px, transparent 6px);
+      background-blend-mode: overlay;
     }
-    .links a:hover { background: rgba(255, 255, 255, 0.2); }
-    footer { margin-top: 26px; font-size: 13px; opacity: 0.8; }
+    .avatar-frame i { filter: drop-shadow(0 6px 12px rgba(180, 70, 20, 0.2)); font-size: 5.8rem; color: #ffddb0; text-shadow: 0 4px 8px #c0672e; transform: scaleX(-1); }
+    
+    /* มงกุฎวิบวับ */
+    .avatar-badge {
+      position: absolute; bottom: 2px; right: 2px; background: #fff0d8; border-radius: 40px; padding: 6px 12px 6px 10px;
+      font-size: 0.8rem; font-weight: 600; color: #aa5f2c; border: 2px solid #f7d5b0; box-shadow: 0 6px 0 #dba57a;
+      display: flex; align-items: center; gap: 4px; letter-spacing: 0.3px; transition: 0.3s;
+      animation: twist 3s ease-in-out infinite;
+    }
+    .avatar-badge i { font-size: 1rem; color: #e0843a; animation: sparkle 1.5s infinite; }
+    
+    .name-title h1 { font-size: 2.4rem; font-weight: 700; color: #6f2c7a; letter-spacing: 1px; margin: 0.25rem 0 0.1rem; text-shadow: 0 2px 4px #f0d2f5; transition: 0.3s; }
+    .name-title .sub { font-size: 1rem; color: #883d8f; background: #f8e2fc; display: inline-block; padding: 0.35rem 1.6rem; border-radius: 60px; border: 2px dashed #c488d0; font-weight: 600; letter-spacing: 0.3px; backdrop-filter: blur(2px); margin-top: 0.2rem; }
+    .name-title .sub i { color: #b35fbd; margin: 0 4px; animation: sparkle 2s infinite; }
+    
+    .info-grid { margin: 2rem 0 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+    .info-row {
+      background: #fff7fd; border-radius: 60px 30px; padding: 0.9rem 1.8rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      border: 2px solid #f5d4fa; box-shadow: 0 6px 0 #dba3e0, inset 0 0 0 2px #ffffff; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .info-label { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #6e2b74; font-size: 1.1rem; }
+    .info-label i { width: 28px; font-size: 1.4rem; color: #b05bbd; text-shadow: 0 2px 4px #eac0f0; transition: 0.3s; }
+    .info-value {
+      font-weight: 600; background: #fae8ff; padding: 0.25rem 1.2rem; border-radius: 60px; font-size: 1rem; color: #4d1d54;
+      border: 2px dotted #cf95d9; display: flex; align-items: center; gap: 6px; letter-spacing: 0.3px; transition: 0.3s;
+    }
+    .info-value i { font-size: 1.1rem; color: #b45fc0; }
+    
+    /* กล่องข้อมูลสัตว์เลี้ยง และ กล่องไฮไลท์แมวส้มขยับได้ */
+    .hobby-pet-box, .highlight-box {
+      border: 2px solid #f0c2f0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; 
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: floatReverse 5s ease-in-out infinite;
+    }
+    .hobby-pet-box {
+      background: #fcf0ff; border-radius: 40px 20px; padding: 0.9rem 1.5rem; margin: 1.2rem 0 0.8rem;
+      gap: 0.8rem 1.8rem; box-shadow: inset 0 0 0 3px #ffffff, 0 6px 0 #dba3e0;
+    }
+    .hobby-pet-box span { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #572b5e; font-size: 1.05rem; }
+    .hobby-pet-box i { font-size: 1.6rem; color: #bc6cc9; }
+    .hobby-pet-box .pet-heart { color: #e65c8a; font-size: 1.2rem; margin: 0 2px; animation: sparkle 1s infinite; }
+
+    .highlight-box {
+      background: #fce9ff; border-radius: 100px 30px; padding: 0.5rem 1.2rem; margin: 1rem 0 0.2rem;
+      box-shadow: inset 0 0 0 3px #ffffff, 0 4px 0 #cf8fd4;
+      animation: floatCute 4.5s ease-in-out infinite;
+    }
+    .highlight-box .inner { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; font-weight: 500; color: #572b5e; }
+    .highlight-box .fa-cat { color: #f58b2f; font-size: 1.8rem; transition: 0.3s; animation: sparkle 2.5s infinite; }
+    .highlight-box .fa-guitar { color: #b05bbd; }
+
+    .footer-note { margin-top: 1.8rem; font-size: 0.9rem; color: #83458b; border-top: 2px dashed #e5bceb; padding-top: 1.2rem; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; letter-spacing: 0.5px; transition: 0.3s; }
+    .footer-note i { color: #b45fc0; font-size: 1rem; transition: 0.2s; }
+
+    /* ===== HOVER EFFECTS WITH JELLY & SPARKLE ===== */
+    .card:hover { box-shadow: 0 28px 56px rgba(30, 100, 200, 0.3), 0 0 0 3px #7ec8f0, 0 0 0 8px #c8e8ff; border-color: #6bb5e0; }
+    
+    .avatar-frame:hover { 
+      border-color: #4da6d9; 
+      box-shadow: 0 0 0 8px rgba(70, 150, 220, 0.3), 0 12px 28px rgba(40, 120, 200, 0.3); 
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .avatar-badge:hover { background: #d4edff; border-color: #4da6d9; color: #1a6b9e; box-shadow: 0 6px 0 #6bb5e0; transform: rotate(5deg) scale(1.1); }
+    .name-title h1:hover { color: #1a7aad; text-shadow: 0 2px 8px #b0ddf5; }
+    
+    /* เอฟเฟกต์กลุ่มเยลลี่สีฟ้าวิบวับเมื่อชี้กล่องต่างๆ */
+    .info-row:hover, .hobby-pet-box:hover, .highlight-box:hover { border-color: #6bb5e0; background: #f0f9ff; }
+    
+    .info-row:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 12px 0 #5ba8d4, inset 0 0 0 2px #ffffff, 0 0 20px rgba(70, 150, 220, 0.2); }
+    .info-row:hover .info-value { background: #d4edff; border-color: #4da6d9; color: #0a5a8a; box-shadow: 0 0 12px rgba(70, 150, 220, 0.2); transform: scale(1.05); }
+    .info-row:hover .info-label i, .hobby-pet-box:hover i, .footer-note:hover i { color: #2a8ec4; transform: scale(1.2); }
+    .info-row:hover .info-label i { text-shadow: 0 0 16px rgba(70, 150, 220, 0.6); }
+    
+    .hobby-pet-box:hover { background: #eef7ff; box-shadow: inset 0 0 0 3px #ffffff, 0 8px 0 #5ba8d4, 0 0 24px rgba(70, 150, 220, 0.2); transform: translateY(-3px) scale(1.02); }
+    .hobby-pet-box:hover span, .highlight-box:hover .inner { color: #0a5a8a; }
+
+    .highlight-box:hover { background: #e5f4ff; box-shadow: inset 0 0 0 3px #ffffff, 0 6px 0 #5ba8d4, 0 0 20px rgba(70, 150, 220, 0.2); transform: translateY(-3px) scale(1.02); }
+    .highlight-box:hover .fa-cat { color: #e07b2a; transform: scale(1.2) rotate(-15deg); filter: drop-shadow(0 0 8px #ffb873); }
+
+    .footer-note:hover { color: #1a7aad; border-top-color: #6bb5e0; }
+    .footer-note .fa-cat:hover, .footer-note .fa-dog:hover { color: #4da6d9; transform: scale(1.4) rotate(-15deg); }
+    .footer-note .fa-heart:hover { color: #ff4781; transform: scale(1.5); filter: drop-shadow(0 0 6px #ff8cb0); }
+
+    /* Responsive */
+    @media (max-width: 450px) {
+      .card { padding: 1.8rem 1.2rem; border-radius: 36px; }
+      .name-title h1 { font-size: 2rem; }
+      .info-row { padding: 0.8rem 1.2rem; flex-direction: column; align-items: flex-start; gap: 6px; border-radius: 40px 20px; }
+      .info-value { width: 100%; justify-content: center; padding: 0.3rem 0.8rem; }
+      .hobby-pet-box { flex-direction: column; gap: 0.6rem; border-radius: 36px 16px; padding: 1rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
 
-    <!-- ===== แก้อักษรย่อในวงกลม (เช่นชื่อย่อของคุณ) ===== -->
-    <div class="avatar">A</div>
-
-    <!-- ===== แก้ชื่อของคุณตรงนี้ ===== -->
-    <h1>สวัสดี ฉันชื่อ ___________</h1>
-
-    <!-- ===== แก้สาขา/ชั้นปี ตรงนี้ ===== -->
-    <p class="role">นักศึกษาวิศวกรรมคอมพิวเตอร์</p>
-
-    <!-- ===== เขียนแนะนำตัวสั้น ๆ ตรงนี้ ===== -->
-    <p>นี่คือเว็บแรกของฉันบน GitHub Pages! ฉันสนใจเรื่อง _______ และกำลังเรียนรู้การใช้ GitHub</p>
-
-    <!-- ===== แก้ลิงก์ของคุณ (เปลี่ยน your-username เป็นชื่อผู้ใช้จริง) ===== -->
-    <div class="links">
-      <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub ของฉัน</a>
-    </div>
-
-    <footer>สร้างด้วย GitHub Pages · Special Topic 1</footer>
+<div class="card">
+  <div class="profile-avatar">
+    <div class="avatar-frame"><i class="fas fa-cat"></i></div>
+    <div class="avatar-badge"><i class="fas fa-crown"></i> <span>ส้มซ่า</span></div>
   </div>
+
+  <div class="name-title">
+    <h1>ณัฐธิดา</h1>
+    <div class="sub"><i class="fas fa-star"></i> 22 ปี <i class="fas fa-star"></i></div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-row">
+      <span class="info-label"><i class="fas fa-user-astronaut"></i> ชื่อจริง</span>
+      <span class="info-value"><i class="fas fa-pen-fancy"></i> ณัฐธิดา</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label"><i class="fas fa-cake-candles"></i> อายุ</span>
+      <span class="info-value"><i class="fas fa-gem"></i> 22 ปี</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label"><i class="fas fa-palette"></i> สีที่ชอบ</span>
+      <span class="info-value"><i class="fas fa-circle" style="color:#9b4d9b;"></i> ม่วง 💜</span>
+    </div>
+  </div>
+
+  <div class="hobby-pet-box">
+    <span><i class="fas fa-guitar"></i> เล่นกีต้าร์ 🎸</span>
+    <span><i class="fas fa-paw"></i> หมา <span class="pet-heart">❤️</span> แมว</span>
+    <span><i class="fas fa-cat" style="color:#f5a342;"></i> <i class="fas fa-dog" style="color:#c97d3a;"></i> สัตว์เลี้ยงสุดรัก</span>
+  </div>
+
+  <div class="highlight-box">
+    <div class="inner">
+      <i class="fas fa-cat"></i>
+      <span>แมวส้ม <span style="font-weight: 700; color: #b45a2e;">น่ารัก</span> ชอบกีต้าร์ & สีม่วง</span>
+      <i class="fas fa-guitar"></i>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-cat"></i>
+    <span>Made with <i class="fas fa-heart" style="color:#e65c8a;"></i> by ณัฐธิดา</span>
+    <i class="fas fa-dog"></i>
+  </div>
+</div>
+
 </body>
 </html>
